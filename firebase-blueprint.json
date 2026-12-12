@@ -1,0 +1,605 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private authenticated player account record including PII email, RBAC role, and progression stats.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\- ]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "avatarColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "role": {
+          "type": "string",
+          "enum": ["player", "moderator", "admin"]
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "bestStreak": {
+          "type": "integer"
+        },
+        "lastPlayedDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "totalScore": {
+          "type": "integer"
+        },
+        "isBanned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "username",
+        "displayName",
+        "avatarColor",
+        "role",
+        "xp",
+        "level",
+        "streak",
+        "bestStreak",
+        "gamesPlayed",
+        "totalScore",
+        "isBanned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly readable leaderboard profile without email or sensitive PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "avatarColor": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "totalScore": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "displayName",
+        "avatarColor",
+        "xp",
+        "level",
+        "streak",
+        "gamesPlayed",
+        "totalScore",
+        "updatedAt"
+      ]
+    },
+    "GameDefinition": {
+      "title": "GameDefinition",
+      "description": "Catalog metadata and server scoring bounds for a BrainArena game.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Memory", "Math", "Logic", "Word", "Arcade"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Adaptive", "Standard", "Competitive"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "rulesSummary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "avgMinutes": {
+          "type": "integer"
+        },
+        "maxScoreCap": {
+          "type": "integer"
+        },
+        "baseXp": {
+          "type": "integer"
+        },
+        "engine": {
+          "type": "string",
+          "enum": ["dom", "phaser"]
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "playCount": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "category",
+        "difficulty",
+        "description",
+        "rulesSummary",
+        "avgMinutes",
+        "maxScoreCap",
+        "baseXp",
+        "engine",
+        "isPublished",
+        "isFeatured",
+        "playCount",
+        "updatedAt"
+      ]
+    },
+    "ScoreRecord": {
+      "title": "ScoreRecord",
+      "description": "Validated game session score submission.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "gameSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "gameTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "score": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "integer"
+        },
+        "durationMs": {
+          "type": "integer"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "difficulty": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "isDaily": {
+          "type": "boolean"
+        },
+        "sessionToken": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "gameSlug",
+        "gameTitle",
+        "category",
+        "score",
+        "accuracy",
+        "durationMs",
+        "xpEarned",
+        "difficulty",
+        "isDaily",
+        "sessionToken",
+        "createdAt"
+      ]
+    },
+    "DailyChallenge": {
+      "title": "DailyChallenge",
+      "description": "Daily seeded tournament configuration.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "gameSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48
+        },
+        "seed": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "targetScore": {
+          "type": "integer"
+        },
+        "bonusXp": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "dateKey",
+        "title",
+        "gameSlug",
+        "seed",
+        "targetScore",
+        "bonusXp",
+        "description",
+        "isActive",
+        "updatedAt"
+      ]
+    },
+    "UserAchievement": {
+      "title": "UserAchievement",
+      "description": "Unlocked player achievement milestone.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "achievementKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "xpReward": {
+          "type": "integer"
+        },
+        "unlockedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "achievementKey",
+        "title",
+        "description",
+        "xpReward",
+        "unlockedAt"
+      ]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User moderation or score integrity report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["score", "profile", "bug"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "details": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "dismissed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "reporterUid",
+        "targetType",
+        "targetId",
+        "reason",
+        "details",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Support or partnership contact inquiry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "subject",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Platform-wide configuration managed by admins.",
+      "type": "object",
+      "properties": {
+        "siteName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "maintenanceMode": {
+          "type": "boolean"
+        },
+        "adsEnabled": {
+          "type": "boolean"
+        },
+        "dailyChallengeBonusXp": {
+          "type": "integer"
+        },
+        "registrationOpen": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "siteName",
+        "tagline",
+        "maintenanceMode",
+        "adsEnabled",
+        "dailyChallengeBonusXp",
+        "registrationOpen",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin allowlist record for Firestore RBAC.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private player records and progression state isolated to owner and admins."
+    },
+    "/publicProfiles/{uid}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public leaderboard player profiles with PII stripped."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/GameDefinition" },
+      "description": "Game catalog entries and scoring boundaries."
+    },
+    "/scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/ScoreRecord" },
+      "description": "Validated game scores and match history."
+    },
+    "/dailyChallenges/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyChallenge" },
+      "description": "Daily challenge schedule and deterministic seed metadata."
+    },
+    "/userAchievements/{docId}": {
+      "schema": { "$ref": "#/entities/UserAchievement" },
+      "description": "Per-user unlocked achievement records."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation and integrity reports."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages routed to admins."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Platform global settings."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authoritative admin membership records."
+    }
+  }
+}

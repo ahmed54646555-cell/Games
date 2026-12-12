@@ -1,0 +1,8 @@
+{
+  "name": "BrainArena",
+  "description": "Competitive browser mind-sports and cognitive gaming platform featuring server-verified scoring, daily seeded challenges, XP progression, and leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
